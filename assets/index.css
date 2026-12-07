@@ -2142,3 +2142,548 @@ body.splash-active .main.reveal {
     color: var(--text-secondary);
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   第 12 区 · 赛博朋克霓虹风（覆盖式 · 追加在最末 · 零 DOM/JS 改动）
+   ---------------------------------------------------------------------------
+   与 fan-md 同一套配色：霓虹青 #00e5ff（结构色）/ 幻紫 #b14aff（氛围色）/
+   品红 #ff2e97（点缀色）。暗色嵌套 html.dark 与 html:not(.light)，
+   亮色用浅色霓虹处理，兼容两主题。变量重声明 + !important 压制 Soft-UI 区。
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --cp-cyan: #00e5ff;
+  --cp-violet: #b14aff;
+  --cp-pink: #ff2e97;
+  --cp-cyan-rgb: 0, 229, 255;
+  --cp-violet-rgb: 177, 74, 255;
+  --cp-pink-rgb: 255, 46, 151;
+  --cp-grid: rgba(0, 229, 255, 0.055);
+  --cp-scan: rgba(177, 74, 255, 0.05);
+}
+
+/* ---------- 暗色：深空底 + 青/紫网格 + 三色光晕 + 扫描线 ---------- */
+html.dark,
+html:not(.light) {
+  --bg: #070611;
+  --bg-surface: #0c0a1c;
+  --bg-card: #100e24;
+  --bg-elevated: #171335;
+  --bg-inset: #0a0818;
+  --text-primary: #e8e6ff;
+  --text-secondary: #a9a4d4;
+  --text-muted: #7b76a8;
+  --border: rgba(0, 229, 255, 0.16);
+  --border-strong: rgba(177, 74, 255, 0.30);
+  --accent: #00e5ff;
+  --accent-hover: #5ef0ff;
+  --accent-light: rgba(0, 229, 255, 0.12);
+  --accent-muted: rgba(0, 229, 255, 0.08);
+  --accent-2: #ff2e97;
+  --accent-2-hover: #ff5cb0;
+  --accent-2-light: rgba(255, 46, 151, 0.12);
+  --cp-grid: rgba(0, 229, 255, 0.06);
+  --cp-scan: rgba(177, 74, 255, 0.06);
+  --shadow-xs: 0 1px 2px rgba(2, 1, 12, 0.7);
+  --shadow-sm: 0 2px 8px rgba(2, 1, 12, 0.7);
+  --shadow-md: 0 6px 24px rgba(2, 1, 12, 0.75), 0 0 0 1px rgba(0, 229, 255, 0.06);
+  --shadow-lg: 0 14px 44px rgba(2, 1, 12, 0.8), 0 0 24px rgba(177, 74, 255, 0.14);
+  --ft-dir: #00e5ff;
+  --ft-img: #ff2e97;
+  --ft-video: #b14aff;
+  --ft-audio: #ff2e97;
+  --ft-code: #39ff14;
+  --ft-doc: #00e5ff;
+  --ft-archive: #ffc400;
+  --ft-font: #b14aff;
+}
+
+html.dark body,
+html:not(.light) body {
+  background-color: var(--bg) !important;
+  background-image:
+    linear-gradient(var(--cp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-grid) 1px, transparent 1px),
+    radial-gradient(700px 480px at 8% -10%, rgba(0, 229, 255, 0.10), transparent 65%),
+    radial-gradient(620px 520px at 92% 0%, rgba(177, 74, 255, 0.11), transparent 62%),
+    radial-gradient(720px 560px at 50% 110%, rgba(255, 46, 151, 0.07), transparent 65%) !important;
+  background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%, 100% 100% !important;
+  background-attachment: fixed !important;
+}
+
+/* 扫描线层：仅暗色启用，尊重减少动效 */
+html.dark body::before,
+html:not(.light) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--cp-scan) 0px,
+    var(--cp-scan) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.dark body::before,
+  html:not(.light) body::before { animation: none !important; }
+}
+
+/* ---------- 亮色：浅底霓虹（去死白 + 青紫粉点缀） ---------- */
+:root,
+html.light {
+  --bg: #eaeef5;
+  --bg-surface: #f4f6fb;
+  --bg-card: #f8f9fd;
+  --bg-elevated: #eef1f8;
+  --bg-inset: #e4e8f1;
+  --text-primary: #14203a;
+  --text-secondary: #33415f;
+  --text-muted: #5a6684;
+  --border: rgba(10, 107, 133, 0.20);
+  --border-strong: rgba(122, 79, 168, 0.28);
+  --accent: #0a7d99;
+  --accent-hover: #096b83;
+  --accent-light: rgba(10, 125, 153, 0.10);
+  --accent-muted: rgba(10, 125, 153, 0.07);
+  --accent-2: #b32a6e;
+  --accent-2-hover: #96215a;
+  --accent-2-light: rgba(179, 42, 110, 0.10);
+  --cp-grid: rgba(10, 125, 153, 0.045);
+  --cp-scan: rgba(122, 79, 168, 0.03);
+  --shadow-md: 0 6px 22px rgba(40, 50, 80, 0.12), 0 0 0 1px rgba(10, 125, 153, 0.05);
+  --shadow-lg: 0 14px 40px rgba(40, 50, 80, 0.16), 0 0 20px rgba(122, 79, 168, 0.08);
+  --ft-dir: #0a7d99;
+  --ft-img: #b32a6e;
+  --ft-video: #7a4fa8;
+  --ft-audio: #b32a6e;
+  --ft-code: #2f7d47;
+  --ft-doc: #0a7d99;
+  --ft-archive: #8a6a1f;
+  --ft-font: #7a4fa8;
+}
+
+html.light body {
+  background-color: var(--bg) !important;
+  background-image:
+    linear-gradient(var(--cp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-grid) 1px, transparent 1px),
+    radial-gradient(680px 460px at 8% -10%, rgba(0, 180, 210, 0.10), transparent 65%),
+    radial-gradient(620px 480px at 92% 0%, rgba(150, 90, 210, 0.10), transparent 62%) !important;
+  background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100% !important;
+  background-attachment: fixed !important;
+}
+
+/* ---------- 顶栏：青紫渐变霓虹描边 + 毛玻璃 ---------- */
+.head {
+  background: linear-gradient(180deg, rgba(12, 10, 28, 0.92) 0%, rgba(8, 7, 20, 0.86) 100%) !important;
+  backdrop-filter: blur(22px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.4) !important;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.35) !important;
+  box-shadow: 0 1px 0 rgba(0, 229, 255, 0.18), 0 6px 28px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 0 rgba(177, 74, 255, 0.18) !important;
+  position: relative !important;
+}
+
+.head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--cp-cyan) 20%, var(--cp-violet) 55%, var(--cp-pink) 85%, transparent 100%);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+html.light .head {
+  background: linear-gradient(180deg, rgba(248, 249, 253, 0.94) 0%, rgba(232, 236, 245, 0.90) 100%) !important;
+  border-bottom-color: rgba(10, 125, 153, 0.35) !important;
+  box-shadow: 0 1px 0 rgba(10, 125, 153, 0.15), 0 6px 24px rgba(40, 50, 80, 0.12) !important;
+}
+
+/* ---------- 面包屑：霓虹青链接 + 进站发光 ---------- */
+.breadcrumb > a {
+  color: var(--cp-cyan) !important;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.45) !important;
+  border-radius: 4px !important;
+}
+
+.breadcrumb > a:hover {
+  background-color: rgba(0, 229, 255, 0.14) !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.30), 0 0 12px rgba(0, 229, 255, 0.25) !important;
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.7) !important;
+}
+
+.breadcrumb > b {
+  color: var(--text-primary) !important;
+  text-shadow: 0 0 12px rgba(177, 74, 255, 0.35) !important;
+}
+
+.breadcrumb svg { fill: var(--cp-cyan) !important; filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.5)) !important; }
+.breadcrumb > .separator { color: var(--cp-violet) !important; }
+
+html.light .breadcrumb > a {
+  color: var(--accent) !important;
+  text-shadow: none !important;
+}
+
+/* ---------- 工具栏按钮：玻璃拟态 + 悬停霓虹 ---------- */
+.toolbox .control,
+.upload-file label,
+.login-btn,
+.save-btn,
+.logout-btn {
+  color: var(--text-secondary) !important;
+  border-color: rgba(0, 229, 255, 0.20) !important;
+  border-radius: 8px !important;
+  background: rgba(0, 229, 255, 0.05) !important;
+}
+
+.toolbox .control:hover,
+.upload-file label:hover,
+.login-btn:hover,
+.save-btn:hover {
+  color: var(--cp-cyan) !important;
+  background-color: rgba(0, 229, 255, 0.14) !important;
+  border-color: rgba(0, 229, 255, 0.45) !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.18), 0 0 14px rgba(0, 229, 255, 0.25) !important;
+}
+
+.toolbox .control:hover svg,
+.upload-file label:hover svg,
+.login-btn:hover svg,
+.save-btn:hover svg {
+  fill: var(--cp-cyan) !important;
+  filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.6)) !important;
+}
+
+.logout-btn:hover {
+  color: var(--cp-pink) !important;
+  background-color: rgba(255, 46, 151, 0.14) !important;
+  border-color: rgba(255, 46, 151, 0.45) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 46, 151, 0.18), 0 0 14px rgba(255, 46, 151, 0.28) !important;
+}
+
+.logout-btn:hover svg { fill: var(--cp-pink) !important; filter: drop-shadow(0 0 5px rgba(255, 46, 151, 0.6)) !important; }
+
+html.light .toolbox .control,
+html.light .upload-file label,
+html.light .login-btn,
+html.light .save-btn,
+html.light .logout-btn {
+  background: rgba(10, 125, 153, 0.06) !important;
+  border-color: rgba(10, 125, 153, 0.20) !important;
+}
+
+html.light .toolbox .control:hover,
+html.light .upload-file label:hover,
+html.light .login-btn:hover,
+html.light .save-btn:hover {
+  color: var(--accent) !important;
+  background-color: rgba(10, 125, 153, 0.12) !important;
+  border-color: rgba(10, 125, 153, 0.40) !important;
+  box-shadow: inset 0 0 0 1px rgba(10, 125, 153, 0.14) !important;
+}
+
+html.light .toolbox .control:hover svg,
+html.light .upload-file label:hover svg,
+html.light .login-btn:hover svg,
+html.light .save-btn:hover svg { fill: var(--accent) !important; filter: none !important; }
+
+/* ---------- 搜索框：霓虹青聚焦 ---------- */
+.searchbar {
+  border: 1px solid rgba(0, 229, 255, 0.22) !important;
+  border-radius: var(--radius-pill) !important;
+  background: rgba(0, 229, 255, 0.05) !important;
+  box-shadow: inset 0 0 12px rgba(0, 229, 255, 0.05) !important;
+}
+
+.searchbar:focus-within {
+  border-color: var(--cp-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.16), 0 0 16px rgba(0, 229, 255, 0.22) !important;
+}
+
+.searchbar .icon svg { fill: var(--cp-cyan) !important; filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.5)) !important; }
+.searchbar #search { color: var(--text-primary) !important; }
+.searchbar #search::placeholder { color: var(--text-muted) !important; }
+
+html.light .searchbar {
+  border-color: rgba(10, 125, 153, 0.25) !important;
+  background: rgba(10, 125, 153, 0.05) !important;
+}
+
+html.light .searchbar:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(10, 125, 153, 0.14) !important;
+}
+
+html.light .searchbar .icon svg { fill: var(--accent) !important; filter: none !important; }
+
+/* ---------- 主内容卡片：玻璃面板 + 霓虹描边 ---------- */
+.index-page {
+  background: linear-gradient(160deg, rgba(16, 14, 36, 0.86) 0%, rgba(10, 8, 24, 0.90) 100%) !important;
+  border: 1px solid rgba(0, 229, 255, 0.22) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 0 0 1px rgba(177, 74, 255, 0.08), 0 18px 50px rgba(2, 1, 12, 0.7),
+    inset 0 1px 0 rgba(0, 229, 255, 0.10) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+html.light .index-page {
+  background: linear-gradient(160deg, rgba(248, 249, 253, 0.94) 0%, rgba(236, 240, 248, 0.94) 100%) !important;
+  border-color: rgba(10, 125, 153, 0.22) !important;
+  box-shadow: 0 0 0 1px rgba(122, 79, 168, 0.06), 0 14px 40px rgba(40, 50, 80, 0.12) !important;
+}
+
+/* ---------- 表格：霓虹表头 + 悬停青色条 + 三色文件图标 ---------- */
+.paths-table th,
+.uploaders-table th {
+  color: var(--cp-cyan) !important;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.30) !important;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.35) !important;
+  letter-spacing: 0.08em !important;
+}
+
+html.light .paths-table th,
+html.light .uploaders-table th {
+  color: var(--accent) !important;
+  border-bottom-color: rgba(10, 125, 153, 0.30) !important;
+  text-shadow: none !important;
+}
+
+.paths-table thead a { color: var(--text-secondary) !important; }
+.paths-table thead a:hover {
+  color: var(--cp-cyan) !important;
+  background-color: rgba(0, 229, 255, 0.12) !important;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.5) !important;
+}
+
+.paths-table tbody tr {
+  border-bottom-color: rgba(177, 74, 255, 0.10) !important;
+}
+
+.paths-table tbody tr:hover {
+  background-color: rgba(0, 229, 255, 0.10) !important;
+  box-shadow: inset 3px 0 0 var(--cp-cyan), 0 0 18px rgba(0, 229, 255, 0.10) !important;
+}
+
+.paths-table tbody tr:nth-child(even) { background-color: rgba(177, 74, 255, 0.035) !important; }
+
+html.light .paths-table tbody tr:nth-child(even) { background-color: rgba(122, 79, 168, 0.035) !important; }
+html.light .paths-table tbody tr:hover { background-color: rgba(10, 125, 153, 0.10) !important; box-shadow: inset 3px 0 0 var(--accent) !important; }
+
+.path a { color: var(--text-primary) !important; }
+.path a:hover {
+  color: var(--cp-cyan) !important;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.55) !important;
+}
+
+html.light .path a:hover { color: var(--accent) !important; text-shadow: none !important; }
+
+.path svg { filter: drop-shadow(0 0 5px currentColor) !important; }
+
+tr.file-dir svg { fill: var(--ft-dir) !important; color: var(--ft-dir) !important; }
+tr.file-img svg { fill: var(--ft-img) !important; color: var(--ft-img) !important; }
+tr.file-video svg { fill: var(--ft-video) !important; color: var(--ft-video) !important; }
+tr.file-audio svg { fill: var(--ft-audio) !important; color: var(--ft-audio) !important; }
+tr.file-code svg { fill: var(--ft-code) !important; color: var(--ft-code) !important; }
+tr.file-doc svg { fill: var(--ft-doc) !important; color: var(--ft-doc) !important; }
+tr.file-archive svg { fill: var(--ft-archive) !important; color: var(--ft-archive) !important; }
+tr.file-font svg { fill: var(--ft-font) !important; color: var(--ft-font) !important; }
+
+/* ---------- 行内操作按钮：青色发光 ---------- */
+.action-btn { color: var(--text-muted) !important; border-radius: 6px !important; }
+.action-btn svg { fill: currentColor !important; }
+.action-btn:hover {
+  color: var(--cp-cyan) !important;
+  background-color: rgba(0, 229, 255, 0.14) !important;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.25) !important;
+}
+.action-btn:hover svg { fill: var(--cp-cyan) !important; filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.6)) !important; }
+html.light .action-btn:hover { color: var(--accent) !important; background-color: rgba(10, 125, 153, 0.12) !important; box-shadow: none !important; }
+html.light .action-btn:hover svg { fill: var(--accent) !important; filter: none !important; }
+
+/* ---------- 空目录态：霓虹虚框 ---------- */
+.empty-folder {
+  border: 1px dashed rgba(0, 229, 255, 0.30) !important;
+  border-radius: 12px !important;
+  color: var(--text-secondary) !important;
+  box-shadow: inset 0 0 24px rgba(0, 229, 255, 0.05) !important;
+}
+html.light .empty-folder { border-color: rgba(10, 125, 153, 0.30) !important; }
+
+/* ---------- 编辑器：霓虹聚焦 ---------- */
+.editor {
+  background: rgba(10, 8, 24, 0.92) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid rgba(0, 229, 255, 0.22) !important;
+  border-radius: 12px !important;
+}
+.editor:focus {
+  border-color: var(--cp-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.14), 0 0 18px rgba(0, 229, 255, 0.18) !important;
+  outline: none !important;
+}
+html.light .editor { background: rgba(248, 249, 253, 0.96) !important; border-color: rgba(10, 125, 153, 0.25) !important; }
+html.light .editor:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(10, 125, 153, 0.14) !important; }
+
+/* ---------- 悬浮按钮：霓虹圆钮 ---------- */
+.theme-toggle,
+.back-to-top {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(177, 74, 255, 0.14)) !important;
+  border: 1px solid rgba(0, 229, 255, 0.40) !important;
+  color: var(--cp-cyan) !important;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.20), inset 0 0 12px rgba(177, 74, 255, 0.10) !important;
+}
+.theme-toggle:hover,
+.back-to-top:hover {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.24), rgba(255, 46, 151, 0.20)) !important;
+  border-color: var(--cp-pink) !important;
+  color: var(--cp-pink) !important;
+  box-shadow: 0 0 22px rgba(255, 46, 151, 0.35) !important;
+}
+html.light .theme-toggle,
+html.light .back-to-top {
+  background: linear-gradient(135deg, rgba(10, 125, 153, 0.10), rgba(122, 79, 168, 0.10)) !important;
+  border-color: rgba(10, 125, 153, 0.40) !important;
+  color: var(--accent) !important;
+  box-shadow: 0 4px 14px rgba(40, 50, 80, 0.12) !important;
+}
+html.light .theme-toggle:hover,
+html.light .back-to-top:hover { color: var(--accent-2) !important; border-color: var(--accent-2) !important; box-shadow: 0 6px 18px rgba(179, 42, 110, 0.20) !important; }
+
+/* ---------- 开屏 Splash：霓虹图标 + 青紫粉渐变字 + 网格光晕 ---------- */
+.splash {
+  background-color: #06040f !important;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+    radial-gradient(600px 420px at 20% 15%, rgba(0, 229, 255, 0.16), transparent 65%),
+    radial-gradient(640px 460px at 80% 85%, rgba(177, 74, 255, 0.18), transparent 65%),
+    radial-gradient(560px 400px at 50% 100%, rgba(255, 46, 151, 0.12), transparent 65%) !important;
+  background-size: 38px 38px, 38px 38px, 100% 100%, 100% 100%, 100% 100% !important;
+}
+
+.splash-icon {
+  color: var(--cp-cyan) !important;
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.8)) drop-shadow(0 0 22px rgba(177, 74, 255, 0.5)) !important;
+  padding: 16px !important;
+  border: 1px solid rgba(0, 229, 255, 0.35) !important;
+  border-radius: 20px !important;
+  background: rgba(0, 229, 255, 0.06) !important;
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.18), inset 0 0 20px rgba(177, 74, 255, 0.10) !important;
+}
+
+.splash-text {
+  font-size: 2.4em !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.18em !important;
+  background: linear-gradient(100deg, var(--cp-cyan) 0%, var(--cp-violet) 50%, var(--cp-pink) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.45)) drop-shadow(0 0 26px rgba(255, 46, 151, 0.30)) !important;
+  text-shadow: none !important;
+}
+
+/* ---------- 滚动条：霓虹 ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.15); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--cp-cyan), var(--cp-violet), var(--cp-pink)) !important;
+  border-radius: 999px !important;
+  border: 2px solid transparent !important;
+  background-clip: padding-box !important;
+}
+html.light ::-webkit-scrollbar-track { background: rgba(40, 50, 80, 0.06); }
+
+/* ---------- 链接与按钮动效统一 ---------- */
+a,
+.paths-table thead a,
+.breadcrumb > a,
+.action-btn,
+.toolbox .control,
+.upload-file label,
+.theme-toggle,
+.back-to-top {
+  transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   第 13 区 · 明暗切换动画赛博朋克优化（纯 CSS 覆盖 · 零 DOM/JS 改动）
+   ---------------------------------------------------------------------------
+   复用项目已有的双遮罩 Clip-Path 波纹机制，只重定义 CSS 变量与遮罩外观：
+   · 锚点精确对准左下角主题按钮中心（left:24 + 22 / bottom:24 + 22）
+   · 遮罩底色由灰色 #2b2b2b 改为深空 #070611 + 青紫粉能量核心
+   · 总时长由约 2.3s 压缩到约 0.9s，切换更跟手
+   · 图标旋转期间加霓虹脉冲，减少动效偏好下直接瞬时切换
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --theme-ripple-x: 46px;
+  --theme-ripple-y: calc(100% - 46px);
+  --theme-ripple-dark: #070611;
+  --theme-ripple-light: #eaeef5;
+  --theme-ripple-expand-duration: 0.72s;
+  --theme-ripple-collapse-duration: 0.62s;
+  --theme-ripple-icon-duration: 0.5s;
+  --theme-ripple-icon-delay: 0.28s;
+  --theme-ripple-icon-stagger: 0.12s;
+  --theme-ripple-fade-duration: 0.16s;
+  --theme-ripple-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* 遮罩底色：锚点处青 → 紫 → 粉能量核心，外缘深空黑，波纹扩散时像能量冲击波 */
+.theme-ripple-mask {
+  background:
+    radial-gradient(circle at var(--theme-ripple-x) var(--theme-ripple-y),
+      rgba(0, 229, 255, 0.55) 0%,
+      rgba(177, 74, 255, 0.34) 11%,
+      rgba(255, 46, 151, 0.16) 23%,
+      #070611 56%),
+    #070611 !important;
+}
+
+/* 覆盖 Soft-UI 区遗留的 0.2s 硬编码，统一走变量 */
+.theme-ripple-mask-a {
+  transition: opacity var(--theme-ripple-fade-duration) ease-out !important;
+}
+
+/* 切换期间主题按钮霓虹脉冲，与能量波呼应 */
+html.theme-ripple-active .theme-toggle {
+  border-color: rgba(0, 229, 255, 0.65) !important;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.42), 0 0 36px rgba(177, 74, 255, 0.24),
+    inset 0 0 12px rgba(0, 229, 255, 0.16) !important;
+}
+
+html.theme-ripple-active .theme-toggle .icon-sun,
+html.theme-ripple-active .theme-toggle .icon-moon {
+  color: var(--cp-cyan) !important;
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.75)) !important;
+}
+
+/* 减少动效：直接瞬时切换，不播放波纹与图标旋转 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --theme-ripple-expand-duration: 0.01ms;
+    --theme-ripple-collapse-duration: 0.01ms;
+    --theme-ripple-icon-duration: 0.01ms;
+    --theme-ripple-icon-delay: 0ms;
+    --theme-ripple-icon-stagger: 0ms;
+    --theme-ripple-fade-duration: 0.01ms;
+  }
+  .theme-ripple-mask-a.is-expanding,
+  .theme-ripple-mask-b.is-collapsing {
+    animation-duration: 0.01ms !important;
+  }
+}

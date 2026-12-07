@@ -1,0 +1,2620 @@
+/* ============================
+   Dufs — Modern Minimal Theme
+   ============================ */
+
+:root {
+  --bg: #d8dde8;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #eef0f5;
+  --bg-inset: #e2e5ee;
+  --text-primary: #0a1020;
+  --text-secondary: #253350;
+  --text-muted: #566478;
+  --border: #c0c6d4;
+  --border-strong: #9ea6b8;
+  --accent: #00b4d8;
+  --accent-hover: #0096c7;
+  --accent-light: rgba(0, 180, 216, 0.12);
+  --accent-muted: rgba(0, 180, 216, 0.18);
+  --accent-2: #d63384;
+  --accent-2-hover: #c12c74;
+  --accent-2-light: rgba(214, 51, 132, 0.1);
+  --neon-cyan: #00b4d8;
+  --neon-magenta: #d63384;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 22px rgba(0, 0, 0, 0.11), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.14), 0 6px 16px rgba(0, 0, 0, 0.06);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(238,240,245,0.95) 100%);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* ---- Breadcrumb ---- */
+.breadcrumb {
+  font-size: 1.1em;
+  padding-right: 8px;
+  word-break: break-all;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.breadcrumb > a {
+  color: var(--accent);
+  text-decoration: none;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+.breadcrumb > a:hover {
+  background-color: var(--accent-light);
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.15);
+}
+
+.breadcrumb > b {
+  color: var(--text-primary);
+  font-weight: 700;
+  padding: 2px 8px;
+  font-size: 1.04em;
+  letter-spacing: -0.01em;
+}
+
+.breadcrumb > .separator {
+  color: var(--text-muted);
+  padding: 0 5px;
+  font-size: 0.78em;
+  user-select: none;
+  opacity: 0.55;
+}
+
+.breadcrumb svg {
+  fill: var(--accent);
+  opacity: 0.7;
+}
+
+/* ---- Toolbox (left) ---- */
+.toolbox {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 4px;
+}
+
+.toolbox > a,
+.toolbox > div {
+  height: 1.1rem;
+}
+
+.toolbox .control {
+  cursor: pointer;
+  padding: 5px 7px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), border-color var(--transition);
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+
+.toolbox .control:hover {
+  background-color: var(--accent-light);
+  color: var(--accent);
+  border-color: rgba(37, 99, 235, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.1), var(--shadow-xs);
+}
+
+.toolbox .control svg {
+  transition: fill var(--transition);
+}
+
+.toolbox .control:hover svg {
+  fill: var(--accent);
+}
+
+.upload-file input {
+  display: none;
+}
+
+.upload-file label {
+  cursor: pointer;
+  padding: 5px 7px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  transition: background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
+  border: 1px solid transparent;
+}
+
+.upload-file label:hover {
+  background-color: var(--accent-light);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.15);
+  border-color: rgba(37, 99, 235, 0.15);
+}
+
+.upload-file label svg {
+  transition: fill var(--transition);
+  fill: var(--text-primary);
+}
+
+.upload-file label:hover svg {
+  fill: var(--accent);
+}
+
+/* ---- Searchbar ---- */
+.searchbar {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 260px;
+  height: 34px;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0 4px;
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+  flex-shrink: 1;
+  min-width: 0;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.searchbar:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16), inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  background-color: var(--bg-card);
+}
+
+.searchbar #search {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  font-size: 14px;
+  line-height: 16px;
+  padding: 4px 8px;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.searchbar #search::placeholder {
+  color: var(--text-muted);
+}
+
+.searchbar .icon {
+  color: var(--text-muted);
+  padding: 6px 4px 6px 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition);
+  flex-shrink: 0;
+}
+
+.searchbar .icon svg {
+  fill: var(--text-muted);
+  transition: fill var(--transition);
+}
+
+.searchbar:focus-within .icon,
+.searchbar:focus-within .icon svg {
+  color: var(--accent);
+  fill: var(--accent);
+}
+
+/* ---- Right toolbox ---- */
+.toolbox-right {
+  margin-left: auto;
+  margin-right: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ---- Floating buttons (theme toggle / back to top) ---- */
+.theme-toggle,
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  z-index: 200;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), border-color var(--transition);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md);
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+}
+
+/* Theme toggle — bottom left corner */
+.theme-toggle {
+  left: 24px;
+}
+
+.theme-toggle:hover {
+  background-color: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent-muted);
+  box-shadow: var(--shadow-lg);
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+  transition: opacity var(--transition), transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Default (light) shows the moon, dark mode shows the sun */
+html:not(.dark) .theme-toggle .icon-sun { display: none; }
+html:not(.dark) .theme-toggle .icon-moon { display: block; }
+html.dark .theme-toggle .icon-sun { display: block; }
+html.dark .theme-toggle .icon-moon { display: none; }
+
+/* ---- Back to top — bottom right corner ---- */
+.back-to-top {
+  right: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.9);
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), border-color var(--transition), opacity var(--transition), transform var(--transition), visibility 0s linear var(--transition);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), border-color var(--transition), opacity var(--transition), transform var(--transition), visibility 0s;
+}
+
+.back-to-top:hover {
+  background-color: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent-muted);
+  box-shadow: var(--shadow-lg);
+}
+
+.back-to-top svg {
+  position: relative;
+  z-index: 1;
+  transition: transform var(--transition);
+}
+
+.back-to-top:hover svg {
+  transform: translateY(-2px);
+}
+
+/* Scroll progress ring */
+.back-to-top::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--progress, 0) * 360deg), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+  pointer-events: none;
+}
+
+/* ---- View Transitions API: disable default animation ---- */
+::view-transition-new(root),
+::view-transition-old(root) {
+  animation: none;
+}
+
+/* ---- Login / Logout / Save ---- */
+.login-btn,
+.save-btn,
+.logout-btn {
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), border-color var(--transition);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  border: 1px solid transparent;
+}
+
+.login-btn:hover,
+.save-btn:hover {
+  background-color: var(--accent-light);
+  color: var(--accent);
+  border-color: rgba(37, 99, 235, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.1), var(--shadow-xs);
+}
+
+.login-btn svg,
+.save-btn svg {
+  fill: currentColor;
+  transition: fill var(--transition);
+}
+
+.login-btn:hover svg,
+.save-btn:hover svg {
+  fill: var(--accent);
+}
+
+.logout-btn {
+  gap: 4px;
+}
+
+.logout-btn:hover {
+  background-color: #fdf2f8;
+  color: #ff2d95;
+  border-color: rgba(255, 45, 149, 0.25);
+  box-shadow: inset 0 0 0 1px rgba(255, 45, 149, 0.12);
+}
+
+.logout-btn svg {
+  fill: currentColor;
+  transition: fill var(--transition);
+}
+
+.logout-btn:hover svg {
+  fill: #ff2d95;
+}
+
+.user-name {
+  padding-left: 2px;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+.main {
+  padding: 28px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---- Empty folder ---- */
+.empty-folder {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 64px 20px;
+  font-size: 0.95em;
+  background-color: var(--bg-inset);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================================
+   FILE TABLE
+   ============================================================ */
+.index-page {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  position: relative;
+}
+
+.paths-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+  background-color: transparent;
+}
+
+.uploaders-table th,
+.paths-table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  padding: 12px 12px;
+  border-bottom: 2px solid var(--border);
+  user-select: none;
+}
+
+.uploaders-table td,
+.paths-table td {
+  white-space: nowrap;
+  padding: 10px 12px;
+}
+
+.uploaders-table .cell-status {
+  width: 80px;
+  padding-left: 0.6em;
+}
+
+.paths-table td.cell-name {
+  padding: 10px 0 10px 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cell-status span {
+  display: inline-block;
+}
+
+/* ---- Table header links ---- */
+.paths-table thead a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--transition), background-color var(--transition);
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+}
+
+.paths-table thead a:hover {
+  color: var(--accent);
+  background-color: rgba(37, 99, 235, 0.06);
+}
+
+.paths-table thead a > span {
+  padding-left: 2px;
+  display: inline-flex;
+  opacity: 0.4;
+  transition: opacity var(--transition);
+}
+
+.paths-table thead a:hover > span {
+  opacity: 1;
+}
+
+.paths-table thead a svg {
+  fill: currentColor;
+}
+
+/* ---- Table rows ---- */
+.paths-table tbody tr {
+  transition: box-shadow var(--transition), background-color var(--transition);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  position: relative;
+  z-index: 1;
+}
+
+.paths-table tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.paths-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.paths-table tbody tr:hover {
+  background-color: var(--accent-muted);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Ensure zebra striping stays visible in light mode */
+html.light .paths-table tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.14);
+}
+
+html.light .paths-table tbody tr:hover:nth-child(even) {
+  background-color: var(--accent-muted);
+}
+
+/* ---- Cell sizing ---- */
+.paths-table td.cell-actions {
+  width: 100px;
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 0.5em;
+}
+
+.paths-table th.cell-actions {
+  width: 100px;
+  padding-left: 0.5em;
+}
+
+.paths-table .cell-mtime {
+  width: 130px;
+  padding-left: 0.5em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: 0.88em;
+  letter-spacing: 0.01em;
+}
+
+.paths-table .cell-size {
+  text-align: right;
+  width: 80px;
+  padding-left: 0.5em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: 0.88em;
+  letter-spacing: 0.01em;
+}
+
+/* ---- Path items ---- */
+.path svg {
+  height: 16px;
+  fill: var(--accent);
+  opacity: 0.9;
+  margin-right: 3px;
+  position: relative;
+  top: -4px;
+  vertical-align: baseline;
+  transition: opacity var(--transition);
+}
+
+.path {
+  list-style: none;
+}
+
+.path a {
+  color: var(--accent);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  text-decoration: none;
+  padding: 3px 4px 3px 0;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background-color var(--transition);
+  font-weight: 600;
+}
+
+.path a:hover {
+  color: var(--accent-hover);
+  background-color: var(--accent-muted);
+  text-decoration: none;
+}
+
+/* ---- Action buttons ---- */
+.action-btn {
+  padding: 5px 8px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), color var(--transition);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  background-color: transparent;
+}
+
+.action-btn svg {
+  fill: currentColor;
+  transition: fill var(--transition);
+}
+
+.action-btn + .action-btn {
+  margin-left: 2px;
+}
+
+.action-btn:hover {
+  background-color: var(--accent-light);
+  color: var(--accent);
+}
+
+/* ---- Uploaders ---- */
+.uploaders-table {
+  padding: 0.5em 0;
+}
+
+.uploader {
+  padding-right: 1em;
+}
+
+/* ============================================================
+   EDITOR
+   ============================================================ */
+.editor {
+  width: 100%;
+  height: calc(100vh - 8rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  outline: none;
+  padding: 16px;
+  font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow-md), inset 0 2px 4px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+.editor:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16), var(--shadow-md), inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* ---- Not editable ---- */
+.not-editable {
+  color: var(--text-muted);
+  padding: 24px;
+  text-align: center;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-xs), inset 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+body.view-mode {
+  cursor: pointer;
+}
+
+body.view-mode .head,
+body.view-mode .editor,
+body.view-mode .not-editable,
+body.view-mode iframe {
+  cursor: default;
+}
+
+/* ---- Retry button ---- */
+.retry-btn {
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), border-color var(--transition);
+  color: #ff2d95;
+  border: 1px solid transparent;
+}
+
+.retry-btn:hover {
+  background-color: #fdf2f8;
+  color: #e0257d;
+  box-shadow: inset 0 0 0 1px rgba(255, 45, 149, 0.2);
+  border-color: rgba(255, 45, 149, 0.3);
+}
+
+/* ============================================================
+   SPLASH SCREEN
+   ============================================================ */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-color: var(--bg);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.splash.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Skip splash on revisit — set synchronously in <head> before first paint */
+html[data-splash-hidden] .splash {
+  display: none !important;
+}
+
+.splash-icon {
+  color: var(--accent);
+  animation: splash-breathe 1.4s ease-in-out infinite;
+}
+
+.splash-icon.hide {
+  animation: splash-fly-away 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.splash-text {
+  font-size: 2.0em;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.12em;
+  opacity: 0;
+  animation: splash-text-in 0.6s 0.2s ease forwards;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.splash-text.hide {
+  animation: splash-text-out 0.3s ease forwards;
+}
+
+/* Main content hidden during splash */
+body.splash-active .head,
+body.splash-active .main {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+body.splash-active .head.reveal,
+body.splash-active .main.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+@keyframes splash-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes splash-fly-away {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-40px) scale(0.8); opacity: 0; }
+}
+
+@keyframes splash-text-in {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splash-text-out {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ============================================================
+   RESPONSIVE — NON-DESKTOP (< 1024px)
+   Hide the time (and size) columns on mobile/tablet so long
+   file names stay readable. Desktop (≥ 1024px) keeps them.
+
+   The table uses a fixed layout: it always spans the full
+   container width (adaptive) and the name column shrinks,
+   truncating over-long file names with an ellipsis.
+   ============================================================ */
+@media (max-width: 1023.98px) {
+  .paths-table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .paths-table .cell-mtime {
+    display: none;
+  }
+
+  .paths-table .cell-size {
+    display: none;
+  }
+
+  .paths-table td.cell-actions,
+  .paths-table th.cell-actions {
+    width: 165px;
+  }
+
+  .paths-table td.cell-name {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .paths-table td.cell-name svg {
+    flex-shrink: 0;
+    top: 0;
+  }
+
+  .paths-table td.cell-name a {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET (≤ 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .head {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
+  .breadcrumb {
+    font-size: 1em;
+    flex: 1 1 100%;
+    order: 1;
+  }
+
+  .toolbox {
+    order: 2;
+    margin-right: 0;
+  }
+
+  .searchbar {
+    order: 3;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .toolbox-right {
+    order: 4;
+    margin-left: auto;
+  }
+
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 12px;
+  }
+
+  .editor {
+    height: calc(100vh - 10rem);
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE (≤ 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    -webkit-text-size-adjust: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .head {
+    flex-shrink: 0;
+  }
+
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* Theme toggle stays in the bottom left corner */
+  .theme-toggle {
+    left: 16px;
+    bottom: 16px;
+  }
+
+  /* Back to top stays in the bottom right corner */
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .head {
+    padding: 8px 10px;
+    gap: 4px;
+  }
+
+  .breadcrumb {
+    font-size: 0.95em;
+    gap: 1px;
+  }
+
+  .breadcrumb > a {
+    padding: 2px 4px;
+  }
+
+  .breadcrumb > b {
+    padding: 2px 4px;
+  }
+
+  .toolbox .control {
+    padding: 6px 6px;
+  }
+
+  .upload-file label {
+    padding: 6px 6px;
+  }
+
+  .login-btn,
+  .save-btn,
+  .logout-btn {
+    padding: 5px 8px;
+  }
+
+  .main {
+    padding: 8px;
+  }
+
+  .paths-table tbody td {
+    padding: 8px 8px;
+  }
+
+  .paths-table th {
+    padding: 6px 8px;
+    font-size: 0.75em;
+  }
+
+  .action-btn {
+    padding: 6px 6px;
+  }
+
+  .empty-folder {
+    padding: 40px 12px;
+  }
+
+  .editor {
+    height: calc(100vh - 10rem);
+    padding: 10px;
+    font-size: 12px;
+    border-radius: var(--radius-sm);
+  }
+
+  .not-editable {
+    padding: 16px 8px;
+    font-size: 0.9em;
+  }
+
+  .searchbar {
+    height: 32px;
+  }
+
+  .searchbar #search {
+    font-size: 16px; /* prevent iOS zoom */
+  }
+}
+
+/* ============================================================
+   DESKTOP ENHANCEMENTS (≥ 1024px)
+   ============================================================ */
+@media (min-width: 1024px) {
+  .paths-table tbody tr {
+    border-radius: var(--radius-sm);
+  }
+
+  .action-btn {
+    padding: 5px 8px;
+  }
+}
+
+/* ============================================================
+   FOCUS VISIBLE (keyboard accessibility)
+   ============================================================ */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-toggle:focus-visible,
+.back-to-top:focus-visible,
+.toolbox .control:focus-visible,
+.upload-file label:focus-visible,
+.login-btn:focus-visible,
+.save-btn:focus-visible,
+.logout-btn:focus-visible,
+.retry-btn:focus-visible,
+.action-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+}
+
+html.dark *:focus-visible {
+  outline-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18);
+}
+
+/* ============================================================
+   DARK THEME — CYBERPUNK / SCI-FI
+   ============================================================ */
+html.dark {
+  --bg: #08080f;
+  --bg-surface: #0c0c16;
+  --bg-card: #0e0e1a;
+  --bg-elevated: #141428;
+  --bg-inset: #0a0a14;
+  --text-primary: #d8e0f0;
+  --text-secondary: #7888a8;
+  --text-muted: #4a5570;
+  --border: #1a1a30;
+  --border-strong: #252548;
+  --accent: #00e5ff;
+  --accent-hover: #40edff;
+  --accent-light: rgba(0, 229, 255, 0.08);
+  --accent-muted: rgba(0, 229, 255, 0.04);
+  --neon-cyan: #00e5ff;
+  --neon-magenta: #ff2d95;
+  --neon-purple: #b026ff;
+  --neon-green: #39ff14;
+  --neon-amber: #ffb800;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.7);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.8);
+}
+
+html.dark body {
+  background-color: #08080f;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+html.dark .head {
+  background: linear-gradient(180deg, rgba(14, 14, 26, 0.98) 0%, rgba(12, 12, 22, 0.95) 100%);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.12);
+  box-shadow: 0 1px 0 rgba(0, 229, 255, 0.08), 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .breadcrumb > a:hover {
+  background-color: rgba(0, 229, 255, 0.08);
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.12);
+}
+
+html.dark .searchbar {
+  background-color: #0a0a14;
+  border-color: #1a1a30;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .searchbar:focus-within {
+  border-color: #00e5ff;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12), 0 0 15px rgba(0, 229, 255, 0.08);
+}
+
+html.dark .paths-table thead a {
+  color: #4a5570;
+}
+
+html.dark .paths-table thead a:hover {
+  color: #00e5ff;
+}
+
+html.dark .paths-table th {
+  border-bottom-color: rgba(0, 229, 255, 0.12);
+}
+
+html.dark .paths-table tbody tr {
+  border-bottom-color: rgba(0, 229, 255, 0.04);
+  position: relative;
+  z-index: 1;
+}
+
+html.dark .paths-table tbody tr:nth-child(even) {
+  background-color: rgba(0, 229, 255, 0.015);
+}
+
+html.dark .paths-table tbody tr:hover {
+  background-color: rgba(0, 229, 255, 0.10);
+  box-shadow: inset 3px 0 0 #00e5ff, 0 0 12px rgba(0, 229, 255, 0.06);
+}
+
+html.dark .path svg {
+  filter: drop-shadow(0 0 3px rgba(0, 229, 255, 0.4));
+}
+
+html.dark .path a:hover {
+  color: #40edff;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+}
+
+html.dark .action-btn:hover {
+  background-color: rgba(0, 229, 255, 0.08);
+  color: #00e5ff;
+  filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.3));
+}
+
+html.dark .index-page {
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    linear-gradient(135deg, #00e5ff, #b026ff, #ff2d95, #00e5ff) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .empty-folder {
+  border-color: rgba(0, 229, 255, 0.1);
+  box-shadow: inset 0 0 40px rgba(0, 229, 255, 0.02);
+}
+
+html.dark .editor:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12), 0 0 20px rgba(0, 229, 255, 0.04);
+}
+
+html.dark .login-btn:hover,
+html.dark .save-btn:hover {
+  background-color: rgba(0, 229, 255, 0.08);
+  border-color: rgba(0, 229, 255, 0.2);
+  color: #00e5ff;
+}
+
+html.dark .logout-btn:hover {
+  background-color: rgba(255, 45, 149, 0.08);
+  color: #ff2d95;
+  border-color: rgba(255, 45, 149, 0.25);
+}
+
+html.dark .logout-btn:hover svg {
+  fill: #ff2d95;
+}
+
+html.dark .retry-btn {
+  color: #ff2d95;
+}
+
+html.dark .retry-btn:hover {
+  background-color: rgba(255, 45, 149, 0.08);
+  color: #ff6bb5;
+  border-color: rgba(255, 45, 149, 0.25);
+}
+
+html.dark .toolbox .control:hover {
+  background-color: rgba(0, 229, 255, 0.06);
+  border-color: rgba(0, 229, 255, 0.15);
+  color: #00e5ff;
+}
+
+html.dark .theme-toggle,
+html.dark .back-to-top {
+  border-color: rgba(0, 229, 255, 0.2);
+  background: #0e0e1a;
+}
+
+html.dark .theme-toggle:hover,
+html.dark .back-to-top:hover {
+  border-color: #00e5ff;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+  color: #00e5ff;
+}
+
+html.dark .toolbox .control svg {
+  fill: var(--text-secondary);
+}
+
+html.dark .upload-file label svg {
+  fill: var(--text-secondary);
+}
+
+/* File type neon color coding */
+html.dark tr.file-dir svg { fill: #00e5ff; filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.5)); }
+html.dark tr.file-img svg { fill: #ff2d95; filter: drop-shadow(0 0 4px rgba(255, 45, 149, 0.5)); }
+html.dark tr.file-video svg { fill: #b026ff; filter: drop-shadow(0 0 4px rgba(176, 38, 255, 0.5)); }
+html.dark tr.file-audio svg { fill: #ff2d95; filter: drop-shadow(0 0 4px rgba(255, 45, 149, 0.5)); }
+html.dark tr.file-code svg { fill: #39ff14; filter: drop-shadow(0 0 4px rgba(57, 255, 20, 0.5)); }
+html.dark tr.file-doc svg { fill: #00e5ff; filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.5)); }
+html.dark tr.file-archive svg { fill: #ffb800; filter: drop-shadow(0 0 4px rgba(255, 184, 0, 0.5)); }
+html.dark tr.file-font svg { fill: #b026ff; filter: drop-shadow(0 0 4px rgba(176, 38, 255, 0.5)); }
+
+/* ============================================================
+   DARK THEME — CYBERPUNK (system preference, respects user override)
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  html:not(.light) {
+    --bg: #08080f;
+    --bg-surface: #0c0c16;
+    --bg-card: #0e0e1a;
+    --bg-elevated: #141428;
+    --bg-inset: #0a0a14;
+    --text-primary: #d8e0f0;
+    --text-secondary: #7888a8;
+    --text-muted: #4a5570;
+    --border: #1a1a30;
+    --border-strong: #252548;
+    --accent: #00e5ff;
+    --accent-hover: #40edff;
+    --accent-light: rgba(0, 229, 255, 0.08);
+    --accent-muted: rgba(0, 229, 255, 0.04);
+    --neon-cyan: #00e5ff;
+    --neon-magenta: #ff2d95;
+    --neon-purple: #b026ff;
+    --neon-green: #39ff14;
+    --neon-amber: #ffb800;
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.6);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.7);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.7);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.8);
+  }
+
+  html:not(.light) body {
+    background-color: #08080f;
+    background-image:
+      linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  html:not(.light) .head {
+    background: linear-gradient(180deg, rgba(14, 14, 26, 0.98) 0%, rgba(12, 12, 22, 0.95) 100%);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.12);
+    box-shadow: 0 1px 0 rgba(0, 229, 255, 0.08), 0 4px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  html:not(.light) .breadcrumb > a:hover {
+    background-color: rgba(0, 229, 255, 0.08);
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.12);
+  }
+
+  html:not(.light) .searchbar {
+    background-color: #0a0a14;
+    border-color: #1a1a30;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  html:not(.light) .searchbar:focus-within {
+    border-color: #00e5ff;
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12), 0 0 15px rgba(0, 229, 255, 0.08);
+  }
+
+  html:not(.light) .paths-table thead a {
+    color: #4a5570;
+  }
+
+  html:not(.light) .paths-table thead a:hover {
+    color: #00e5ff;
+  }
+
+  html:not(.light) .paths-table th {
+    border-bottom-color: rgba(0, 229, 255, 0.12);
+  }
+
+  html:not(.light) .paths-table tbody tr {
+    border-bottom-color: rgba(0, 229, 255, 0.04);
+    position: relative;
+    z-index: 1;
+  }
+
+  html:not(.light) .paths-table tbody tr:nth-child(even) {
+    background-color: rgba(0, 229, 255, 0.015);
+  }
+
+  html:not(.light) .paths-table tbody tr:hover {
+    background-color: rgba(0, 229, 255, 0.10);
+    box-shadow: inset 3px 0 0 #00e5ff, 0 0 12px rgba(0, 229, 255, 0.06);
+  }
+
+  html:not(.light) .path svg {
+    filter: drop-shadow(0 0 3px rgba(0, 229, 255, 0.4));
+  }
+
+  html:not(.light) .path a:hover {
+    color: #40edff;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+  }
+
+  html:not(.light) .action-btn:hover {
+    background-color: rgba(0, 229, 255, 0.08);
+    color: #00e5ff;
+    filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.3));
+  }
+
+  html:not(.light) .index-page {
+    background:
+      linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+      linear-gradient(135deg, #00e5ff, #b026ff, #ff2d95, #00e5ff) border-box;
+    border: 1.5px solid transparent;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  html:not(.light) .empty-folder {
+    border-color: rgba(0, 229, 255, 0.1);
+    box-shadow: inset 0 0 40px rgba(0, 229, 255, 0.02);
+  }
+
+  html:not(.light) .editor:focus {
+    border-color: #00e5ff;
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12), 0 0 20px rgba(0, 229, 255, 0.04);
+  }
+
+  html:not(.light) .login-btn:hover,
+  html:not(.light) .save-btn:hover {
+    background-color: rgba(0, 229, 255, 0.08);
+    border-color: rgba(0, 229, 255, 0.2);
+    color: #00e5ff;
+  }
+
+  html:not(.light) .logout-btn:hover {
+    background-color: rgba(255, 45, 149, 0.08);
+    color: #ff2d95;
+    border-color: rgba(255, 45, 149, 0.25);
+  }
+
+  html:not(.light) .logout-btn:hover svg {
+    fill: #ff2d95;
+  }
+
+  html:not(.light) .retry-btn {
+    color: #ff2d95;
+  }
+
+  html:not(.light) .retry-btn:hover {
+    background-color: rgba(255, 45, 149, 0.08);
+    color: #ff6bb5;
+    border-color: rgba(255, 45, 149, 0.25);
+  }
+
+  html:not(.light) .toolbox .control:hover {
+    background-color: rgba(0, 229, 255, 0.06);
+    border-color: rgba(0, 229, 255, 0.15);
+    color: #00e5ff;
+  }
+
+  html:not(.light) .theme-toggle,
+  html:not(.light) .back-to-top {
+    border-color: rgba(0, 229, 255, 0.2);
+    background: #0e0e1a;
+  }
+
+  html:not(.light) .theme-toggle:hover,
+  html:not(.light) .back-to-top:hover {
+    border-color: #00e5ff;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+    color: #00e5ff;
+  }
+
+  html:not(.light) .toolbox .control svg {
+    fill: var(--text-secondary);
+  }
+
+  html:not(.light) .upload-file label svg {
+    fill: var(--text-secondary);
+  }
+
+  html:not(.light) *:focus-visible {
+    outline-color: #00e5ff;
+    box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.18);
+  }
+
+  /* File type neon color coding */
+  html:not(.light) tr.file-dir svg { fill: #00e5ff; filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.5)); }
+  html:not(.light) tr.file-img svg { fill: #ff2d95; filter: drop-shadow(0 0 4px rgba(255, 45, 149, 0.5)); }
+  html:not(.light) tr.file-video svg { fill: #b026ff; filter: drop-shadow(0 0 4px rgba(176, 38, 255, 0.5)); }
+  html:not(.light) tr.file-audio svg { fill: #ff2d95; filter: drop-shadow(0 0 4px rgba(255, 45, 149, 0.5)); }
+  html:not(.light) tr.file-code svg { fill: #39ff14; filter: drop-shadow(0 0 4px rgba(57, 255, 20, 0.5)); }
+  html:not(.light) tr.file-doc svg { fill: #00e5ff; filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.5)); }
+  html:not(.light) tr.file-archive svg { fill: #ffb800; filter: drop-shadow(0 0 4px rgba(255, 184, 0, 0.5)); }
+  html:not(.light) tr.file-font svg { fill: #b026ff; filter: drop-shadow(0 0 4px rgba(176, 38, 255, 0.5)); }
+}
+
+/* ============================================================
+   【新增】主题切换动画 — 双遮罩 Clip-Path 圆形波纹（方案 A）
+   ------------------------------------------------------------
+   本区块为"纯动画层"：
+   · 不参与主题状态判定 / Class 切换 / localStorage 持久化
+   · 不改变主题按钮的定位样式（按钮位置仍由本文件上方 .theme-toggle 决定）
+   · 遮罩层强制 pointer-events: none，绝不拦截页面任何可交互元素
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1) 可调参数：全部抽离为 CSS 变量（调节入口集中在此）
+   ------------------------------------------------------------ */
+:root {
+  /* -- 锚点坐标（圆形波纹的圆心）：需与主题切换按钮的位置对齐 --
+     【调试 · 预设一】左下角（当前按钮位于左下角）：--theme-ripple-x: 5%;  --theme-ripple-y: 95%;
+     【调试 · 预设二】右上角（若把按钮挪到右上角）： --theme-ripple-x: 95%; --theme-ripple-y: 5%;
+     推荐取值 0% ~ 100%，对准按钮中心即可 */
+  --theme-ripple-x: 5%;
+  --theme-ripple-y: 95%;
+
+  /* -- 遮罩底色 --
+     深色底色：遮罩 A / 遮罩 B 共用（反向遮罩严禁使用白色，杜绝闪白）
+     浅色底色：备用色，默认不参与动画，预留给自定义方案
+     推荐取值 #2b2b2b ~ #08080f；想与站点深色背景完全一致时改成站点背景色即可 */
+  --theme-ripple-dark: #2b2b2b;
+  --theme-ripple-light: #f8f8f8;
+
+  /* -- 时长基准（单位 s / ms 均可）--
+     扩散：遮罩 A 自锚点炸开铺满全屏      推荐 1.2s ~ 1.8s
+     收缩：遮罩 B 向锚点收缩撤离          推荐 1.0s ~ 1.5s
+     图标：日月图标旋转 + 缩放            推荐 0.6s ~ 1.2s
+     图标基础延迟：进场图标的起始等待      推荐 0.4s ~ 1.0s
+     图标错峰：两个图标之间的间隔（不能同步运动）推荐 0.15s ~ 0.4s
+     收尾淡出：遮罩 A 铺满后的淡出时间    推荐 0.1s ~ 0.3s */
+  --theme-ripple-expand-duration: 1.5s;
+  --theme-ripple-collapse-duration: 1.3s;
+  --theme-ripple-icon-duration: 1s;
+  --theme-ripple-icon-delay: 0.8s;
+  --theme-ripple-icon-stagger: 0.25s;
+  --theme-ripple-fade-duration: 0.18s;
+
+  /* -- 缓动函数（可自由自定义）--
+     当前预设：ease-out 风格的三次贝塞尔
+     想换成回弹感：cubic-bezier(0.34, 1.56, 0.64, 1)
+     想换成匀速：  linear
+     想换成原生关键字：ease-out */
+  --theme-ripple-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ------------------------------------------------------------
+   2) 遮罩层：独立 z-index 隔离 + 强制不拦截交互
+   ------------------------------------------------------------ */
+.theme-ripple-mask {
+  position: fixed;
+  inset: 0;
+  /* 层级隔离：高于页面内容（.head z-index:100），低于浮动按钮（z-index:200），
+     保证按钮的日月图标动画始终可见 */
+  z-index: 150;
+  /* 强制不接收任何指针事件，绝不拦截页面交互 */
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: var(--theme-ripple-dark);
+  will-change: clip-path;
+}
+
+/* 遮罩 A：负责【浅色 → 暗色】。初始收缩在锚点，动画时向外炸开铺满全屏 */
+.theme-ripple-mask-a {
+  clip-path: circle(0% at var(--theme-ripple-x) var(--theme-ripple-y));
+  transition: opacity var(--theme-ripple-fade-duration) ease-out;
+}
+
+/* 遮罩 B：负责【暗色 → 浅色】。常态铺满全屏作为"盖子"，动画时向锚点收缩撤离 */
+.theme-ripple-mask-b {
+  clip-path: circle(150% at var(--theme-ripple-x) var(--theme-ripple-y));
+  /* 盖子必须瞬间出现（禁止淡入），否则会出现闪色 */
+  transition: none;
+}
+
+.theme-ripple-mask.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.theme-ripple-mask-a.is-expanding {
+  animation: theme-ripple-expand var(--theme-ripple-expand-duration) var(--theme-ripple-ease) forwards;
+}
+
+.theme-ripple-mask-b.is-collapsing {
+  animation: theme-ripple-collapse var(--theme-ripple-collapse-duration) var(--theme-ripple-ease) forwards;
+}
+
+@keyframes theme-ripple-expand {
+  from { clip-path: circle(0% at var(--theme-ripple-x) var(--theme-ripple-y)); }
+  to   { clip-path: circle(150% at var(--theme-ripple-x) var(--theme-ripple-y)); }
+}
+
+@keyframes theme-ripple-collapse {
+  from { clip-path: circle(150% at var(--theme-ripple-x) var(--theme-ripple-y)); }
+  to   { clip-path: circle(0% at var(--theme-ripple-x) var(--theme-ripple-y)); }
+}
+
+/* ------------------------------------------------------------
+   3) 日月图标：旋转 + 缩放，两个图标时序错峰（不能同步运动）
+   ------------------------------------------------------------ */
+html.theme-ripple-active .theme-toggle .icon-sun,
+html.theme-ripple-active .theme-toggle .icon-moon {
+  /* 动画期间两个图标同时在场，避免切换瞬间的生硬替换 */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -10px 0 0 -10px;
+  display: block;
+}
+
+/* 浅色 → 暗色：月亮先退场，太阳延迟入场 */
+html.theme-ripple-forward .theme-toggle .icon-moon {
+  animation: theme-ripple-icon-out var(--theme-ripple-icon-duration) var(--theme-ripple-ease) both;
+  /* 退场图标：基础延迟减去错峰间隔 → 与进场图标错开运动 */
+  animation-delay: calc(var(--theme-ripple-icon-delay) - var(--theme-ripple-icon-stagger));
+}
+
+html.theme-ripple-forward .theme-toggle .icon-sun {
+  animation: theme-ripple-icon-in var(--theme-ripple-icon-duration) var(--theme-ripple-ease) both;
+  animation-delay: var(--theme-ripple-icon-delay);
+}
+
+/* 暗色 → 浅色：太阳先退场，月亮延迟入场 */
+html.theme-ripple-reverse .theme-toggle .icon-sun {
+  animation: theme-ripple-icon-out var(--theme-ripple-icon-duration) var(--theme-ripple-ease) both;
+  /* 退场图标：基础延迟减去错峰间隔 → 与进场图标错开运动 */
+  animation-delay: calc(var(--theme-ripple-icon-delay) - var(--theme-ripple-icon-stagger));
+}
+
+html.theme-ripple-reverse .theme-toggle .icon-moon {
+  animation: theme-ripple-icon-in var(--theme-ripple-icon-duration) var(--theme-ripple-ease) both;
+  animation-delay: var(--theme-ripple-icon-delay);
+}
+
+@keyframes theme-ripple-icon-in {
+  from { opacity: 0; transform: rotate(-120deg) scale(0.3); }
+  to   { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+@keyframes theme-ripple-icon-out {
+  from { opacity: 1; transform: rotate(0deg) scale(1); }
+  to   { opacity: 0; transform: rotate(120deg) scale(0.3); }
+}
+
+/* ============================================================
+   【UI 标准化修复】Soft-UI 柔质双主题校准
+   ------------------------------------------------------------
+   · 纯附加样式 / CSS 变量覆盖：不新增 DOM、不改布局、不改交互
+   · 暗色样式一律嵌套于项目原有暗色根选择器：
+       html.dark        → 用户显式选择深色
+       html:not(.light) → 系统偏好深色（沿用项目原有写法）
+   ============================================================ */
+
+/* ============================================================
+   1. 亮色主题：对比度 / 去死白 / 冷调柔阴影 / 动效统一
+   ============================================================ */
+:root {
+  /* 修复问题#1：亮色主题强调色 #00b4d8 在白底仅 2.46:1，低于 WCAG AA。
+     改为同色相深青，正文/链接 6.16:1，图形元素仍清晰可辨 */
+  --accent: #0a6b85;
+  --accent-hover: #085567;
+  /* 修复问题#8：次要/危险强调复用项目原有 --accent-2，加深至 6.05:1 */
+  --accent-2: #b32a6e;
+  --accent-2-hover: #96215a;
+  --accent-2-light: rgba(179, 42, 110, 0.1);
+
+  /* 修复问题#3：层级背景取消 #ffffff 死白，改为低饱和柔白三级 */
+  --bg-surface: #f6f7fa;
+  --bg-card: #fbfcfe;
+
+  /* 修复问题#2：文字三级 85%/60%/45% 灰阶（原 --text-muted 在斑马行仅 4.36:1） */
+  --text-muted: #4c5871;
+
+  /* 修复问题#5：浅色主题改冷调柔和阴影，替代纯黑投影 */
+  --shadow-xs: 0 1px 2px rgba(26, 38, 66, 0.06);
+  --shadow-sm: 0 1px 3px rgba(26, 38, 66, 0.08), 0 1px 2px rgba(26, 38, 66, 0.04);
+  --shadow-md: 0 4px 18px rgba(26, 38, 66, 0.09), 0 2px 6px rgba(26, 38, 66, 0.05);
+  --shadow-lg: 0 14px 38px rgba(26, 38, 66, 0.12), 0 6px 14px rgba(26, 38, 66, 0.05);
+
+  /* 修复问题#9：全局动效统一 0.2s ease（0.2s~0.3s 规范区间内） */
+  --transition: 0.2s ease;
+
+  /* 修复问题#15：文件类型色与暗色主题一一对应，8 色低饱和、静默可辨 */
+  --ft-dir: #0a6b85;
+  --ft-img: #b32a6e;
+  --ft-video: #6b4fa8;
+  --ft-audio: #a85a1e;
+  --ft-code: #3f7d4f;
+  --ft-doc: #0a6b85;
+  --ft-archive: #8a6a1f;
+  --ft-font: #6b4fa8;
+}
+
+/* ============================================================
+   2. 暗色主题：低饱和炭灰蓝 / 无纯黑阴影 / 文字三级分级
+   ============================================================ */
+html.dark {
+  /* 修复问题#4：底层背景由近纯黑 #08080f 改为低饱和炭灰蓝 */
+  --bg: #10141d;
+  --bg-surface: #151a25;
+  --bg-card: #171d29;
+  --bg-elevated: #1e2533;
+  --bg-inset: #12161f;
+
+  /* 修复问题#2：暗色文字三级 90%/70%/50%，最低 5.33:1 全部达标 */
+  --text-primary: #d8e0f0;
+  --text-secondary: #a8b4cc;
+  --text-muted: #7d8aa6;
+
+  --border: #232b3a;
+  --border-strong: #2f3a4d;
+
+  /* 修复问题#1/#6：暗色强调色去高饱和霓虹，改柔和青，底上对比度 10:1 */
+  --accent: #4ecfe0;
+  --accent-hover: #8ad9e6;
+  --accent-light: rgba(78, 207, 224, 0.10);
+  --accent-muted: rgba(78, 207, 224, 0.07);
+  --accent-2: #e07aa6;
+  --accent-2-hover: #eda2c2;
+  --accent-2-light: rgba(224, 122, 166, 0.12);
+
+  --neon-cyan: #4ecfe0;
+  --neon-magenta: #e07aa6;
+  --neon-purple: #a98ad6;
+  --neon-green: #8cc46a;
+  --neon-amber: #d9b45a;
+
+  /* 修复问题#5：深色阴影禁用纯黑，改低饱和冷色柔阴影 + 极弱青色漫射 */
+  --shadow-xs: 0 1px 2px rgba(6, 10, 20, 0.5);
+  --shadow-sm: 0 1px 3px rgba(6, 10, 20, 0.55);
+  --shadow-md: 0 4px 14px rgba(6, 10, 20, 0.58), 0 1px 2px rgba(78, 207, 224, 0.04);
+  --shadow-lg: 0 10px 28px rgba(6, 10, 20, 0.62), 0 2px 6px rgba(78, 207, 224, 0.05);
+
+  /* 修复问题#15：暗色文件类型色与亮色一一对应 */
+  --ft-dir: #4ecfe0;
+  --ft-img: #e07aa6;
+  --ft-video: #a98ad6;
+  --ft-audio: #d9a06a;
+  --ft-code: #8cc46a;
+  --ft-doc: #4ecfe0;
+  --ft-archive: #d9b45a;
+  --ft-font: #a98ad6;
+
+  /* 修复问题#13：UA 控件与滚动条跟随深色主题 */
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light) {
+    /* 修复问题#4：系统偏好深色时同样改用炭灰蓝底色 */
+    --bg: #10141d;
+    --bg-surface: #151a25;
+    --bg-card: #171d29;
+    --bg-elevated: #1e2533;
+    --bg-inset: #12161f;
+
+    /* 修复问题#2：系统偏好深色时同步文字三级 */
+    --text-primary: #d8e0f0;
+    --text-secondary: #a8b4cc;
+    --text-muted: #7d8aa6;
+
+    --border: #232b3a;
+    --border-strong: #2f3a4d;
+
+    /* 修复问题#1/#6：同步去霓虹强调色 */
+    --accent: #4ecfe0;
+    --accent-hover: #8ad9e6;
+    --accent-light: rgba(78, 207, 224, 0.10);
+    --accent-muted: rgba(78, 207, 224, 0.07);
+    --accent-2: #e07aa6;
+    --accent-2-hover: #eda2c2;
+    --accent-2-light: rgba(224, 122, 166, 0.12);
+
+    --neon-cyan: #4ecfe0;
+    --neon-magenta: #e07aa6;
+    --neon-purple: #a98ad6;
+    --neon-green: #8cc46a;
+    --neon-amber: #d9b45a;
+
+    /* 修复问题#5：同步冷色柔阴影 */
+    --shadow-xs: 0 1px 2px rgba(6, 10, 20, 0.5);
+    --shadow-sm: 0 1px 3px rgba(6, 10, 20, 0.55);
+    --shadow-md: 0 4px 14px rgba(6, 10, 20, 0.58), 0 1px 2px rgba(78, 207, 224, 0.04);
+    --shadow-lg: 0 10px 28px rgba(6, 10, 20, 0.62), 0 2px 6px rgba(78, 207, 224, 0.05);
+
+    /* 修复问题#15：同步文件类型色 */
+    --ft-dir: #4ecfe0;
+    --ft-img: #e07aa6;
+    --ft-video: #a98ad6;
+    --ft-audio: #d9a06a;
+    --ft-code: #8cc46a;
+    --ft-doc: #4ecfe0;
+    --ft-archive: #d9b45a;
+    --ft-font: #a98ad6;
+
+    /* 修复问题#13：UA 控件与滚动条跟随深色主题 */
+    color-scheme: dark;
+  }
+}
+
+/* 修复问题#13：显式浅色时同步浅色 UA 控件 */
+html.light {
+  color-scheme: light;
+}
+
+/* ============================================================
+   3. 头部：去除硬白底渐变，改低饱和柔白；分割线弱化
+   ============================================================ */
+/* 修复问题#3：头部原为纯白渐变（rgba(255,255,255,.98)），改柔白渐变 */
+.head {
+  background: linear-gradient(180deg, rgba(250, 251, 253, 0.96) 0%, rgba(238, 240, 245, 0.92) 100%);
+  border-bottom-color: var(--border);
+  box-shadow: 0 1px 0 rgba(26, 38, 66, 0.04), 0 4px 16px rgba(26, 38, 66, 0.06);
+}
+
+/* 修复问题#4：暗色头部改炭灰蓝半透明渐变，投影去纯黑 */
+html.dark .head,
+html:not(.light) .head {
+  background: linear-gradient(180deg, rgba(23, 29, 41, 0.96) 0%, rgba(18, 23, 33, 0.92) 100%);
+  border-bottom-color: rgba(78, 207, 224, 0.10);
+  box-shadow: 0 1px 0 rgba(78, 207, 224, 0.05), 0 4px 18px rgba(6, 10, 20, 0.45);
+}
+
+/* ============================================================
+   4. 卡片：极淡渐变底 + 半透明内描边（Soft-UI 层次）
+   ============================================================ */
+/* 修复问题#3/#14：亮色卡片去死白，加极淡渐变与半透明内描边 */
+.index-page {
+  background-color: var(--bg-card);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 140px);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+/* 修复问题#6/#14：暗色卡片原为 135° 霓虹多彩渐变描边，改半透明材质 + 毛玻璃 */
+html.dark .index-page,
+html:not(.light) .index-page {
+  background:
+    linear-gradient(rgba(23, 29, 41, 0.78), rgba(23, 29, 41, 0.78)) padding-box,
+    linear-gradient(180deg, rgba(78, 207, 224, 0.20), rgba(78, 207, 224, 0.06)) border-box;
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow: var(--shadow-md);
+}
+
+/* 修复问题#5：内嵌容器投影统一为冷色柔阴影 */
+.empty-folder,
+.not-editable {
+  background-color: var(--bg-inset);
+  box-shadow: var(--shadow-xs), inset 0 1px 3px rgba(26, 38, 66, 0.05);
+}
+
+html.dark .empty-folder,
+html:not(.light) .empty-folder,
+html.dark .not-editable,
+html:not(.light) .not-editable {
+  box-shadow: var(--shadow-xs), inset 0 1px 3px rgba(6, 10, 20, 0.35);
+}
+
+/* ============================================================
+   5. 表格：斑马纹弱化 / 表头分割线弱化 / 时间尺寸列可读
+   ============================================================ */
+/* 修复问题#7：亮色斑马纹原为 rgba(0,0,0,.12)/.14 高对比灰块，改极淡 */
+.paths-table tbody tr:nth-child(even) {
+  background-color: rgba(26, 38, 66, 0.045);
+}
+
+html.light .paths-table tbody tr:nth-child(even) {
+  background-color: rgba(26, 38, 66, 0.045);
+}
+
+/* 修复问题#7：行分割线由纯黑 rgba(0,0,0,.04) 改冷色弱化 */
+.paths-table tbody tr {
+  border-bottom-color: rgba(26, 38, 66, 0.055);
+}
+
+/* 修复问题#12：表头原为 2px 生硬实线，改以色差分层 + 弱化色 */
+.uploaders-table th,
+.paths-table th {
+  border-bottom: 2px solid var(--border);
+  color: var(--text-secondary);
+}
+
+/* 修复问题#2/#12：暗色表头文字与分割线改用合规灰阶与弱化青色 */
+html.dark .uploaders-table th,
+html.dark .paths-table th,
+html:not(.light) .uploaders-table th,
+html:not(.light) .paths-table th {
+  border-bottom-color: rgba(78, 207, 224, 0.12);
+  color: var(--text-secondary);
+}
+
+/* 修复问题#2：暗色表头链接原为 #4a5570（2.69:1 不可读），改用次级文字色 */
+html.dark .paths-table thead a,
+html:not(.light) .paths-table thead a {
+  color: var(--text-secondary);
+}
+
+/* 修复问题#7：暗色行分割线与斑马纹弱化 */
+html.dark .paths-table tbody tr,
+html:not(.light) .paths-table tbody tr {
+  border-bottom-color: rgba(78, 207, 224, 0.05);
+}
+
+html.dark .paths-table tbody tr:nth-child(even),
+html:not(.light) .paths-table tbody tr:nth-child(even) {
+  background-color: rgba(78, 207, 224, 0.028);
+}
+
+/* ============================================================
+   6. 文件类型色：双主题统一，移除霓虹光晕
+   ============================================================ */
+/* 修复问题#15：亮色主题补齐文件类型色，与暗色主题色相一一对应 */
+.paths-table tbody tr.file-dir svg { fill: var(--ft-dir); }
+.paths-table tbody tr.file-img svg { fill: var(--ft-img); }
+.paths-table tbody tr.file-video svg { fill: var(--ft-video); }
+.paths-table tbody tr.file-audio svg { fill: var(--ft-audio); }
+.paths-table tbody tr.file-code svg { fill: var(--ft-code); }
+.paths-table tbody tr.file-doc svg { fill: var(--ft-doc); }
+.paths-table tbody tr.file-archive svg { fill: var(--ft-archive); }
+.paths-table tbody tr.file-font svg { fill: var(--ft-font); }
+
+/* 修复问题#6：文件类型图标去除全域 drop-shadow 发光，仅保留低饱和色相区分 */
+html.dark tr.file-dir svg,
+html.dark tr.file-img svg,
+html.dark tr.file-video svg,
+html.dark tr.file-audio svg,
+html.dark tr.file-code svg,
+html.dark tr.file-doc svg,
+html.dark tr.file-archive svg,
+html.dark tr.file-font svg,
+html:not(.light) tr.file-dir svg,
+html:not(.light) tr.file-img svg,
+html:not(.light) tr.file-video svg,
+html:not(.light) tr.file-audio svg,
+html:not(.light) tr.file-code svg,
+html:not(.light) tr.file-doc svg,
+html:not(.light) tr.file-archive svg,
+html:not(.light) tr.file-font svg {
+  filter: none;
+}
+
+/* ============================================================
+   7. 悬浮/聚焦态：去除霓虹光晕，保留低强度漫射
+   ============================================================ */
+/* 修复问题#6：路径图标去除 4px 青色光晕 */
+html.dark .path svg,
+html:not(.light) .path svg {
+  filter: none;
+}
+
+/* 修复问题#6：操作按钮悬停去除 drop-shadow 发光 */
+html.dark .action-btn:hover,
+html:not(.light) .action-btn:hover {
+  background-color: rgba(78, 207, 224, 0.10);
+  color: var(--accent);
+  filter: none;
+}
+
+/* 修复问题#6：行悬停去除 12px 外发光，仅保留左侧选中指示 */
+html.dark .paths-table tbody tr:hover,
+html:not(.light) .paths-table tbody tr:hover {
+  background-color: rgba(78, 207, 224, 0.09);
+  box-shadow: inset 3px 0 0 rgba(78, 207, 224, 0.55);
+}
+
+/* 修复问题#6：链接悬停去除文字光晕 */
+html.dark .path a:hover,
+html:not(.light) .path a:hover {
+  color: var(--accent-hover);
+  text-shadow: none;
+}
+
+/* 修复问题#6：面包屑悬停去除 8px 发光 */
+html.dark .breadcrumb > a:hover,
+html:not(.light) .breadcrumb > a:hover {
+  background-color: rgba(78, 207, 224, 0.10);
+  box-shadow: inset 0 0 0 1px rgba(78, 207, 224, 0.14);
+}
+
+/* 修复问题#6：搜索框聚焦去除 15px 发光 */
+html.dark .searchbar:focus-within,
+html:not(.light) .searchbar:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(78, 207, 224, 0.14);
+}
+
+/* 修复问题#6：悬浮按钮悬停光晕由 15px/0.2 弱化为 10px/0.14 */
+html.dark .theme-toggle:hover,
+html.dark .back-to-top:hover,
+html:not(.light) .theme-toggle:hover,
+html:not(.light) .back-to-top:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(78, 207, 224, 0.14);
+  color: var(--accent);
+}
+
+/* 修复问题#5/#6：空目录态去青色内发光，改中性柔影 */
+html.dark .empty-folder,
+html:not(.light) .empty-folder {
+  border-color: rgba(78, 207, 224, 0.10);
+  box-shadow: var(--shadow-xs), inset 0 1px 3px rgba(6, 10, 20, 0.35);
+}
+
+/* ============================================================
+   8. 危险/次要操作：统一 --accent-2，去除高饱和霓虹粉
+   ============================================================ */
+/* 修复问题#8：退出登录悬停原为 #ff2d95 霓虹粉（3.19:1），改用合规 --accent-2 */
+.logout-btn:hover {
+  background-color: var(--accent-2-light);
+  color: var(--accent-2);
+  border-color: rgba(179, 42, 110, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(179, 42, 110, 0.12);
+}
+
+.logout-btn:hover svg {
+  fill: var(--accent-2);
+}
+
+/* 修复问题#8：重试按钮原为 #ff2d95 霓虹粉，改用 --accent-2 */
+.retry-btn {
+  color: var(--accent-2);
+}
+
+.retry-btn:hover {
+  background-color: var(--accent-2-light);
+  color: var(--accent-2-hover);
+  box-shadow: inset 0 0 0 1px rgba(179, 42, 110, 0.18);
+  border-color: rgba(179, 42, 110, 0.28);
+}
+
+/* 修复问题#8：暗色态危险操作同步柔和化 */
+html.dark .logout-btn:hover,
+html:not(.light) .logout-btn:hover {
+  background-color: rgba(224, 122, 166, 0.12);
+  color: var(--accent-2);
+  border-color: rgba(224, 122, 166, 0.28);
+}
+
+html.dark .logout-btn:hover svg,
+html:not(.light) .logout-btn:hover svg {
+  fill: var(--accent-2);
+}
+
+html.dark .retry-btn,
+html:not(.light) .retry-btn {
+  color: var(--accent-2);
+}
+
+html.dark .retry-btn:hover,
+html:not(.light) .retry-btn:hover {
+  background-color: rgba(224, 122, 166, 0.12);
+  color: var(--accent-2-hover);
+  border-color: rgba(224, 122, 166, 0.28);
+}
+
+/* ============================================================
+   9. 动效统一：全部过渡收敛到 0.2s~0.3s ease
+   ============================================================ */
+/* 修复问题#9：日月图标过渡由 300ms 自定义贝塞尔改统一 var(--transition) */
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+/* 修复问题#9：启动页过渡 0.4s 收敛至 0.3s */
+.splash {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* 修复问题#9：入场揭示过渡 0.5s 收敛至 0.3s */
+body.splash-active .head.reveal,
+body.splash-active .main.reveal {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* 修复问题#9：遮罩淡出 0.18s 收敛至 0.2s */
+.theme-ripple-mask-a {
+  transition: opacity 0.2s ease;
+}
+
+/* ============================================================
+   10. 热区扩展：仅用 ::after 扩大可点击范围，不改变任何布局尺寸
+   ============================================================ */
+/* 修复问题#10：建立定位上下文，供 ::after 热区扩展使用（position:relative 不影响布局） */
+.toolbox .control,
+.upload-file label,
+.login-btn,
+.save-btn,
+.logout-btn,
+.action-btn,
+.searchbar #search {
+  position: relative;
+}
+
+/* 修复问题#10：工具栏/登录类按钮热区扩展至 44×44（垂直落在头部行内，不与相邻按钮重叠） */
+.toolbox .control::after,
+.upload-file label::after,
+.login-btn::after,
+.save-btn::after,
+.logout-btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+}
+
+/* 修复问题#10：行内操作按钮热区高度 44px、宽度铺满可用槽位 */
+.action-btn::after,
+.action-btn a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 44px;
+}
+
+/* 修复问题#10：搜索输入框热区高度 44px（不改变输入框本身尺寸） */
+.searchbar #search::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 44px;
+}
+
+/* ============================================================
+   11. 移动端：清除 hover 伪类残留效果
+   ============================================================ */
+@media (hover: none) {
+  /* 修复问题#11：触屏设备点击后 hover 态残留（背景/描边/投影/文字色）统一复位 */
+  .toolbox .control:hover,
+  .upload-file label:hover,
+  .login-btn:hover,
+  .save-btn:hover,
+  .logout-btn:hover,
+  .action-btn:hover,
+  .paths-table thead a:hover,
+  .breadcrumb > a:hover,
+  .path a:hover {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--text-secondary);
+  }
+
+  /* 修复问题#11：复位悬停时的图标填色 */
+  .action-btn:hover svg,
+  .toolbox .control:hover svg,
+  .upload-file label:hover svg {
+    fill: currentColor;
+  }
+
+  /* 修复问题#11：行悬停高亮复位，保留斑马纹 */
+  .paths-table tbody tr:hover {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .paths-table tbody tr:nth-child(even):hover {
+    background-color: rgba(26, 38, 66, 0.045);
+  }
+
+  html.dark .paths-table tbody tr:nth-child(even):hover,
+  html:not(.light) .paths-table tbody tr:nth-child(even):hover {
+    background-color: rgba(78, 207, 224, 0.028);
+  }
+
+  /* 修复问题#11：悬浮按钮需复位到基础态而非透明（保留自身底色） */
+  .theme-toggle:hover,
+  .back-to-top:hover {
+    background-color: var(--bg-surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow-md);
+    color: var(--text-secondary);
+  }
+
+  html.dark .theme-toggle:hover,
+  html.dark .back-to-top:hover,
+  html:not(.light) .theme-toggle:hover,
+  html:not(.light) .back-to-top:hover {
+    background: #151a25;
+    border-color: rgba(78, 207, 224, 0.20);
+    box-shadow: var(--shadow-md);
+    color: var(--text-secondary);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   第 12 区 · 赛博朋克霓虹风（覆盖式 · 追加在最末 · 零 DOM/JS 改动）
+   ---------------------------------------------------------------------------
+   与 fan-md 同一套配色：霓虹青 #00e5ff（结构色）/ 幻紫 #b14aff（氛围色）/
+   品红 #ff2e97（点缀色）。暗色嵌套 html.dark 与 html:not(.light)，
+   亮色用浅色霓虹处理，兼容两主题。变量重声明 + !important 压制 Soft-UI 区。
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --cp-cyan: #00e5ff;
+  --cp-violet: #b14aff;
+  --cp-pink: #ff2e97;
+  --cp-cyan-rgb: 0, 229, 255;
+  --cp-violet-rgb: 177, 74, 255;
+  --cp-pink-rgb: 255, 46, 151;
+  --cp-grid: rgba(0, 229, 255, 0.055);
+  --cp-scan: rgba(177, 74, 255, 0.05);
+}
+
+/* ---------- 暗色：深空底 + 青/紫网格 + 三色光晕 + 扫描线 ---------- */
+html.dark,
+html:not(.light) {
+  --bg: #070611;
+  --bg-surface: #0c0a1c;
+  --bg-card: #100e24;
+  --bg-elevated: #171335;
+  --bg-inset: #0a0818;
+  --text-primary: #e8e6ff;
+  --text-secondary: #a9a4d4;
+  --text-muted: #7b76a8;
+  --border: rgba(0, 229, 255, 0.16);
+  --border-strong: rgba(177, 74, 255, 0.30);
+  --accent: #00e5ff;
+  --accent-hover: #5ef0ff;
+  --accent-light: rgba(0, 229, 255, 0.12);
+  --accent-muted: rgba(0, 229, 255, 0.08);
+  --accent-2: #ff2e97;
+  --accent-2-hover: #ff5cb0;
+  --accent-2-light: rgba(255, 46, 151, 0.12);
+  --cp-grid: rgba(0, 229, 255, 0.06);
+  --cp-scan: rgba(177, 74, 255, 0.06);
+  --shadow-xs: 0 1px 2px rgba(2, 1, 12, 0.7);
+  --shadow-sm: 0 2px 8px rgba(2, 1, 12, 0.7);
+  --shadow-md: 0 6px 24px rgba(2, 1, 12, 0.75), 0 0 0 1px rgba(0, 229, 255, 0.06);
+  --shadow-lg: 0 14px 44px rgba(2, 1, 12, 0.8), 0 0 24px rgba(177, 74, 255, 0.14);
+  --ft-dir: #00e5ff;
+  --ft-img: #ff2e97;
+  --ft-video: #b14aff;
+  --ft-audio: #ff2e97;
+  --ft-code: #39ff14;
+  --ft-doc: #00e5ff;
+  --ft-archive: #ffc400;
+  --ft-font: #b14aff;
+}
+
+html.dark body,
+html:not(.light) body {
+  background-color: var(--bg) !important;
+  background-image:
+    linear-gradient(var(--cp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-grid) 1px, transparent 1px),
+    radial-gradient(700px 480px at 8% -10%, rgba(0, 229, 255, 0.10), transparent 65%),
+    radial-gradient(620px 520px at 92% 0%, rgba(177, 74, 255, 0.11), transparent 62%),
+    radial-gradient(720px 560px at 50% 110%, rgba(255, 46, 151, 0.07), transparent 65%) !important;
+  background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%, 100% 100% !important;
+  background-attachment: fixed !important;
+}
+
+/* 扫描线层：仅暗色启用，尊重减少动效 */
+html.dark body::before,
+html:not(.light) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--cp-scan) 0px,
+    var(--cp-scan) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.dark body::before,
+  html:not(.light) body::before { animation: none !important; }
+}
+
+/* ---------- 亮色：浅底霓虹（去死白 + 青紫粉点缀） ---------- */
+:root,
+html.light {
+  --bg: #eaeef5;
+  --bg-surface: #f4f6fb;
+  --bg-card: #f8f9fd;
+  --bg-elevated: #eef1f8;
+  --bg-inset: #e4e8f1;
+  --text-primary: #14203a;
+  --text-secondary: #33415f;
+  --text-muted: #5a6684;
+  --border: rgba(10, 107, 133, 0.20);
+  --border-strong: rgba(122, 79, 168, 0.28);
+  --accent: #0a7d99;
+  --accent-hover: #096b83;
+  --accent-light: rgba(10, 125, 153, 0.10);
+  --accent-muted: rgba(10, 125, 153, 0.07);
+  --accent-2: #b32a6e;
+  --accent-2-hover: #96215a;
+  --accent-2-light: rgba(179, 42, 110, 0.10);
+  --cp-grid: rgba(10, 125, 153, 0.045);
+  --cp-scan: rgba(122, 79, 168, 0.03);
+  --shadow-md: 0 6px 22px rgba(40, 50, 80, 0.12), 0 0 0 1px rgba(10, 125, 153, 0.05);
+  --shadow-lg: 0 14px 40px rgba(40, 50, 80, 0.16), 0 0 20px rgba(122, 79, 168, 0.08);
+  --ft-dir: #0a7d99;
+  --ft-img: #b32a6e;
+  --ft-video: #7a4fa8;
+  --ft-audio: #b32a6e;
+  --ft-code: #2f7d47;
+  --ft-doc: #0a7d99;
+  --ft-archive: #8a6a1f;
+  --ft-font: #7a4fa8;
+}
+
+html.light body {
+  background-color: var(--bg) !important;
+  background-image:
+    linear-gradient(var(--cp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-grid) 1px, transparent 1px),
+    radial-gradient(680px 460px at 8% -10%, rgba(0, 180, 210, 0.10), transparent 65%),
+    radial-gradient(620px 480px at 92% 0%, rgba(150, 90, 210, 0.10), transparent 62%) !important;
+  background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100% !important;
+  background-attachment: fixed !important;
+}
+
+/* ---------- 顶栏：青紫渐变霓虹描边 + 毛玻璃 ---------- */
+.head {
+  background: linear-gradient(180deg, rgba(12, 10, 28, 0.92) 0%, rgba(8, 7, 20, 0.86) 100%) !important;
+  backdrop-filter: blur(22px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.4) !important;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.35) !important;
+  box-shadow: 0 1px 0 rgba(0, 229, 255, 0.18), 0 6px 28px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 0 rgba(177, 74, 255, 0.18) !important;
+  position: relative !important;
+}
+
+.head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--cp-cyan) 20%, var(--cp-violet) 55%, var(--cp-pink) 85%, transparent 100%);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+html.light .head {
+  background: linear-gradient(180deg, rgba(248, 249, 253, 0.94) 0%, rgba(232, 236, 245, 0.90) 100%) !important;
+  border-bottom-color: rgba(10, 125, 153, 0.35) !important;
+  box-shadow: 0 1px 0 rgba(10, 125, 153, 0.15), 0 6px 24px rgba(40, 50, 80, 0.12) !important;
+}
+
+/* ---------- 面包屑：霓虹青链接 + 进站发光 ---------- */
+.breadcrumb > a {
+  color: var(--cp-cyan) !important;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.45) !important;
+  border-radius: 4px !important;
+}
+
+.breadcrumb > a:hover {
+  background-color: rgba(0, 229, 255, 0.14) !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.30), 0 0 12px rgba(0, 229, 255, 0.25) !important;
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.7) !important;
+}
+
+.breadcrumb > b {
+  color: var(--text-primary) !important;
+  text-shadow: 0 0 12px rgba(177, 74, 255, 0.35) !important;
+}
+
+.breadcrumb svg { fill: var(--cp-cyan) !important; filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.5)) !important; }
+.breadcrumb > .separator { color: var(--cp-violet) !important; }
+
+html.light .breadcrumb > a {
+  color: var(--accent) !important;
+  text-shadow: none !important;
+}
+
+/* ---------- 工具栏按钮：玻璃拟态 + 悬停霓虹 ---------- */
+.toolbox .control,
+.upload-file label,
+.login-btn,
+.save-btn,
+.logout-btn {
+  color: var(--text-secondary) !important;
+  border-color: rgba(0, 229, 255, 0.20) !important;
+  border-radius: 8px !important;
+  background: rgba(0, 229, 255, 0.05) !important;
+}
+
+.toolbox .control:hover,
+.upload-file label:hover,
+.login-btn:hover,
+.save-btn:hover {
+  color: var(--cp-cyan) !important;
+  background-color: rgba(0, 229, 255, 0.14) !important;
+  border-color: rgba(0, 229, 255, 0.45) !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.18), 0 0 14px rgba(0, 229, 255, 0.25) !important;
+}
+
+.toolbox .control:hover svg,
+.upload-file label:hover svg,
+.login-btn:hover svg,
+.save-btn:hover svg {
+  fill: var(--cp-cyan) !important;
+  filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.6)) !important;
+}
+
+.logout-btn:hover {
+  color: var(--cp-pink) !important;
+  background-color: rgba(255, 46, 151, 0.14) !important;
+  border-color: rgba(255, 46, 151, 0.45) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 46, 151, 0.18), 0 0 14px rgba(255, 46, 151, 0.28) !important;
+}
+
+.logout-btn:hover svg { fill: var(--cp-pink) !important; filter: drop-shadow(0 0 5px rgba(255, 46, 151, 0.6)) !important; }
+
+html.light .toolbox .control,
+html.light .upload-file label,
+html.light .login-btn,
+html.light .save-btn,
+html.light .logout-btn {
+  background: rgba(10, 125, 153, 0.06) !important;
+  border-color: rgba(10, 125, 153, 0.20) !important;
+}
+
+html.light .toolbox .control:hover,
+html.light .upload-file label:hover,
+html.light .login-btn:hover,
+html.light .save-btn:hover {
+  color: var(--accent) !important;
+  background-color: rgba(10, 125, 153, 0.12) !important;
+  border-color: rgba(10, 125, 153, 0.40) !important;
+  box-shadow: inset 0 0 0 1px rgba(10, 125, 153, 0.14) !important;
+}
+
+html.light .toolbox .control:hover svg,
+html.light .upload-file label:hover svg,
+html.light .login-btn:hover svg,
+html.light .save-btn:hover svg { fill: var(--accent) !important; filter: none !important; }
+
+/* ---------- 搜索框：霓虹青聚焦 ---------- */
+.searchbar {
+  border: 1px solid rgba(0, 229, 255, 0.22) !important;
+  border-radius: var(--radius-pill) !important;
+  background: rgba(0, 229, 255, 0.05) !important;
+  box-shadow: inset 0 0 12px rgba(0, 229, 255, 0.05) !important;
+}
+
+.searchbar:focus-within {
+  border-color: var(--cp-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.16), 0 0 16px rgba(0, 229, 255, 0.22) !important;
+}
+
+.searchbar .icon svg { fill: var(--cp-cyan) !important; filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.5)) !important; }
+.searchbar #search { color: var(--text-primary) !important; }
+.searchbar #search::placeholder { color: var(--text-muted) !important; }
+
+html.light .searchbar {
+  border-color: rgba(10, 125, 153, 0.25) !important;
+  background: rgba(10, 125, 153, 0.05) !important;
+}
+
+html.light .searchbar:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(10, 125, 153, 0.14) !important;
+}
+
+html.light .searchbar .icon svg { fill: var(--accent) !important; filter: none !important; }
+
+/* ---------- 主内容卡片：玻璃面板 + 霓虹描边 ---------- */
+.index-page {
+  background: linear-gradient(160deg, rgba(16, 14, 36, 0.86) 0%, rgba(10, 8, 24, 0.90) 100%) !important;
+  border: 1px solid rgba(0, 229, 255, 0.22) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 0 0 1px rgba(177, 74, 255, 0.08), 0 18px 50px rgba(2, 1, 12, 0.7),
+    inset 0 1px 0 rgba(0, 229, 255, 0.10) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+html.light .index-page {
+  background: linear-gradient(160deg, rgba(248, 249, 253, 0.94) 0%, rgba(236, 240, 248, 0.94) 100%) !important;
+  border-color: rgba(10, 125, 153, 0.22) !important;
+  box-shadow: 0 0 0 1px rgba(122, 79, 168, 0.06), 0 14px 40px rgba(40, 50, 80, 0.12) !important;
+}
+
+/* ---------- 表格：霓虹表头 + 悬停青色条 + 三色文件图标 ---------- */
+.paths-table th,
+.uploaders-table th {
+  color: var(--cp-cyan) !important;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.30) !important;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.35) !important;
+  letter-spacing: 0.08em !important;
+}
+
+html.light .paths-table th,
+html.light .uploaders-table th {
+  color: var(--accent) !important;
+  border-bottom-color: rgba(10, 125, 153, 0.30) !important;
+  text-shadow: none !important;
+}
+
+.paths-table thead a { color: var(--text-secondary) !important; }
+.paths-table thead a:hover {
+  color: var(--cp-cyan) !important;
+  background-color: rgba(0, 229, 255, 0.12) !important;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.5) !important;
+}
+
+.paths-table tbody tr {
+  border-bottom-color: rgba(177, 74, 255, 0.10) !important;
+}
+
+.paths-table tbody tr:hover {
+  background-color: rgba(0, 229, 255, 0.10) !important;
+  box-shadow: inset 3px 0 0 var(--cp-cyan), 0 0 18px rgba(0, 229, 255, 0.10) !important;
+}
+
+.paths-table tbody tr:nth-child(even) { background-color: rgba(177, 74, 255, 0.035) !important; }
+
+html.light .paths-table tbody tr:nth-child(even) { background-color: rgba(122, 79, 168, 0.035) !important; }
+html.light .paths-table tbody tr:hover { background-color: rgba(10, 125, 153, 0.10) !important; box-shadow: inset 3px 0 0 var(--accent) !important; }
+
+.path a { color: var(--text-primary) !important; }
+.path a:hover {
+  color: var(--cp-cyan) !important;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.55) !important;
+}
+
+html.light .path a:hover { color: var(--accent) !important; text-shadow: none !important; }
+
+.path svg { filter: drop-shadow(0 0 5px currentColor) !important; }
+
+tr.file-dir svg { fill: var(--ft-dir) !important; color: var(--ft-dir) !important; }
+tr.file-img svg { fill: var(--ft-img) !important; color: var(--ft-img) !important; }
+tr.file-video svg { fill: var(--ft-video) !important; color: var(--ft-video) !important; }
+tr.file-audio svg { fill: var(--ft-audio) !important; color: var(--ft-audio) !important; }
+tr.file-code svg { fill: var(--ft-code) !important; color: var(--ft-code) !important; }
+tr.file-doc svg { fill: var(--ft-doc) !important; color: var(--ft-doc) !important; }
+tr.file-archive svg { fill: var(--ft-archive) !important; color: var(--ft-archive) !important; }
+tr.file-font svg { fill: var(--ft-font) !important; color: var(--ft-font) !important; }
+
+/* ---------- 行内操作按钮：青色发光 ---------- */
+.action-btn { color: var(--text-muted) !important; border-radius: 6px !important; }
+.action-btn svg { fill: currentColor !important; }
+.action-btn:hover {
+  color: var(--cp-cyan) !important;
+  background-color: rgba(0, 229, 255, 0.14) !important;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.25) !important;
+}
+.action-btn:hover svg { fill: var(--cp-cyan) !important; filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.6)) !important; }
+html.light .action-btn:hover { color: var(--accent) !important; background-color: rgba(10, 125, 153, 0.12) !important; box-shadow: none !important; }
+html.light .action-btn:hover svg { fill: var(--accent) !important; filter: none !important; }
+
+/* ---------- 空目录态：霓虹虚框 ---------- */
+.empty-folder {
+  border: 1px dashed rgba(0, 229, 255, 0.30) !important;
+  border-radius: 12px !important;
+  color: var(--text-secondary) !important;
+  box-shadow: inset 0 0 24px rgba(0, 229, 255, 0.05) !important;
+}
+html.light .empty-folder { border-color: rgba(10, 125, 153, 0.30) !important; }
+
+/* ---------- 编辑器：霓虹聚焦 ---------- */
+.editor {
+  background: rgba(10, 8, 24, 0.92) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid rgba(0, 229, 255, 0.22) !important;
+  border-radius: 12px !important;
+}
+.editor:focus {
+  border-color: var(--cp-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.14), 0 0 18px rgba(0, 229, 255, 0.18) !important;
+  outline: none !important;
+}
+html.light .editor { background: rgba(248, 249, 253, 0.96) !important; border-color: rgba(10, 125, 153, 0.25) !important; }
+html.light .editor:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(10, 125, 153, 0.14) !important; }
+
+/* ---------- 悬浮按钮：霓虹圆钮 ---------- */
+.theme-toggle,
+.back-to-top {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(177, 74, 255, 0.14)) !important;
+  border: 1px solid rgba(0, 229, 255, 0.40) !important;
+  color: var(--cp-cyan) !important;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.20), inset 0 0 12px rgba(177, 74, 255, 0.10) !important;
+}
+.theme-toggle:hover,
+.back-to-top:hover {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.24), rgba(255, 46, 151, 0.20)) !important;
+  border-color: var(--cp-pink) !important;
+  color: var(--cp-pink) !important;
+  box-shadow: 0 0 22px rgba(255, 46, 151, 0.35) !important;
+}
+html.light .theme-toggle,
+html.light .back-to-top {
+  background: linear-gradient(135deg, rgba(10, 125, 153, 0.10), rgba(122, 79, 168, 0.10)) !important;
+  border-color: rgba(10, 125, 153, 0.40) !important;
+  color: var(--accent) !important;
+  box-shadow: 0 4px 14px rgba(40, 50, 80, 0.12) !important;
+}
+html.light .theme-toggle:hover,
+html.light .back-to-top:hover { color: var(--accent-2) !important; border-color: var(--accent-2) !important; box-shadow: 0 6px 18px rgba(179, 42, 110, 0.20) !important; }
+
+/* ---------- 开屏 Splash：霓虹图标 + 青紫粉渐变字 + 网格光晕 ---------- */
+.splash {
+  background-color: #06040f !important;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+    radial-gradient(600px 420px at 20% 15%, rgba(0, 229, 255, 0.16), transparent 65%),
+    radial-gradient(640px 460px at 80% 85%, rgba(177, 74, 255, 0.18), transparent 65%),
+    radial-gradient(560px 400px at 50% 100%, rgba(255, 46, 151, 0.12), transparent 65%) !important;
+  background-size: 38px 38px, 38px 38px, 100% 100%, 100% 100%, 100% 100% !important;
+}
+
+.splash-icon {
+  color: var(--cp-cyan) !important;
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.8)) drop-shadow(0 0 22px rgba(177, 74, 255, 0.5)) !important;
+  padding: 16px !important;
+  border: 1px solid rgba(0, 229, 255, 0.35) !important;
+  border-radius: 20px !important;
+  background: rgba(0, 229, 255, 0.06) !important;
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.18), inset 0 0 20px rgba(177, 74, 255, 0.10) !important;
+}
+
+.splash-text {
+  font-size: 2.4em !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.18em !important;
+  background: linear-gradient(100deg, var(--cp-cyan) 0%, var(--cp-violet) 50%, var(--cp-pink) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.45)) drop-shadow(0 0 26px rgba(255, 46, 151, 0.30)) !important;
+  text-shadow: none !important;
+}
+
+/* ---------- 滚动条：霓虹 ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.15); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--cp-cyan), var(--cp-violet), var(--cp-pink)) !important;
+  border-radius: 999px !important;
+  border: 2px solid transparent !important;
+  background-clip: padding-box !important;
+}
+html.light ::-webkit-scrollbar-track { background: rgba(40, 50, 80, 0.06); }
+
+/* ---------- 链接与按钮动效统一 ---------- */
+a,
+.paths-table thead a,
+.breadcrumb > a,
+.action-btn,
+.toolbox .control,
+.upload-file label,
+.theme-toggle,
+.back-to-top {
+  transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease !important;
+}
