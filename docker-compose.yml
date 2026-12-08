@@ -8,5 +8,8 @@ services:
       restart: always
       ports:
          - 5000:5000
+      environment:
+         - DUFS_ASSETS=/app/assets
       volumes:
          - ./data:/data
+         - ./assets-custom:/app/assets:ro
